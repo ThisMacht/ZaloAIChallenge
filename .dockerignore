@@ -1,0 +1,17 @@
+*
+!.dockerignore
+!Dockerfile
+!pyproject.toml
+!README.md
+!predict.sh
+!src/
+!src/**
+!scripts/
+!scripts/**
+!rules/
+!rules/**
+!docker_models/
+!docker_models/**
+**/__pycache__/
+**/*.pyc
+docker_models/**/.cache/

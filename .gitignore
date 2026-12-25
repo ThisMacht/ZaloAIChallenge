@@ -1,0 +1,117 @@
+# Competition datasets & raw archives
+dataset/
+data/
+molab_upload/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+
+# Outputs, submissions, and execution logs
+result/
+results/
+/docs/p4_archive/
+/docs/research/p4_*.json
+/docs/research/p4_*.csv
+/docs/research/screen_*.json
+/docs/research/*_rest.json
+submissions/
+outputs/
+logs/
+*.jsonl.bak
+# Model weights & caches
+models/
+docker_models/
+checkpoints/
+weights/
+hf_cache/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+# Testing, linting & type checking
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# Jupyter Notebook
+.ipynb_checkpoints/
+# Environment & secrets
+.aws/
+.env
+.env.*
+!.env.example
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+tmp/
+scratch/
+.cursor/
+graphify-out/
+.serena/
+# Local report build
+/tex/42.pdf
+/tex/42.aux
+/tex/42.fdb_latexmk
+/tex/42.fls
+/tex/42.log
+/tex/42.out
+/tex/42.synctex.gz
+# Keep local inputs, dumps, reports and credentials out of source control.
+*.jsonl
+*.json
+!/tests/fixtures/p5_vote_cases.json
+*.csv
+*.tsv
+*.xls*
+*.sqlite*
+*.db
+*.sql
+*.log
+*.pdf
+*.png
+*.jpg
+*.pkl
+*.gz
+*.7z
+*.pem
+*.key
+*.env
+*.duckdb*
+**/rulebook.md
+/docs/
+/rules/
+/tex/

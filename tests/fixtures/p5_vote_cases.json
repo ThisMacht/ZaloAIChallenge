@@ -1,0 +1,720 @@
+{
+  "status": "CPU_REGRESSION_FIXTURES",
+  "implementation_exists": true,
+  "labels_read": 0,
+  "quorum": 2,
+  "denominator": 3,
+  "cases": [
+    {
+      "name": "numeric_exact",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1.0
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 2
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "number",
+      "note": "1 and 1.0 agree; no arbitrary tolerance"
+    },
+    {
+      "name": "boolean_is_not_number",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "boolean",
+            "answer": false
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 0
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Never merge False with 0"
+    },
+    {
+      "name": "large_integer_precision",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 9007199254740993
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 9007199254740992
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 9007199254740992.0
+          }
+        }
+      ],
+      "expected_selected_index": 1,
+      "expected_type": "number",
+      "note": "Never cast integers to float for voting"
+    },
+    {
+      "name": "number_not_rounded",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1.001
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1.002
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1.003
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Official number matching is exact, not two-decimal rounding"
+    },
+    {
+      "name": "percent_half_up",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "percent",
+            "answer": 1.234
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "percent",
+            "answer": 1.233
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "percent",
+            "answer": 2
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "percent",
+      "note": "Use existing percent half-up rules only"
+    },
+    {
+      "name": "string_accents",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "string",
+            "answer": "Cà phê A"
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "string",
+            "answer": " CÀ PHÊ A!! "
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "string",
+            "answer": "Ca phe A"
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "string",
+      "note": "NFC/case/punctuation rules preserve diacritics"
+    },
+    {
+      "name": "ordered_list",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "list",
+            "answer": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "list",
+            "answer": [
+              "B",
+              "A"
+            ]
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "list",
+            "answer": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "list",
+      "note": "Do not sort lists"
+    },
+    {
+      "name": "list_permutation_without_quorum",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "list",
+            "answer": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "list",
+            "answer": [
+              "B",
+              "A"
+            ]
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Permutation is a different ordered answer"
+    },
+    {
+      "name": "table_column_and_row_permutation",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "Product",
+                "Qty"
+              ],
+              "rows": [
+                [
+                  "A",
+                  1
+                ],
+                [
+                  "B",
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "Qty",
+                "Product"
+              ],
+              "rows": [
+                [
+                  2,
+                  "B"
+                ],
+                [
+                  1,
+                  "A"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "Product",
+                "Qty"
+              ],
+              "rows": [
+                [
+                  "A",
+                  2
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Ordered column identities deliberately split a column permutation; rows remain a multiset."
+    },
+    {
+      "name": "table_duplicates_preserved",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "item"
+              ],
+              "rows": [
+                [
+                  "A"
+                ],
+                [
+                  "A"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "item"
+              ],
+              "rows": [
+                [
+                  "A"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "item"
+              ],
+              "rows": [
+                [
+                  "B"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Never deduplicate rows"
+    },
+    {
+      "name": "ambiguous_column_normalization",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "A",
+                "a!"
+              ],
+              "rows": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "A",
+                "a!"
+              ],
+              "rows": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 1
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Normalized column-name collision makes a table nonvoting; coverage cost is explicit"
+    },
+    {
+      "name": "unanswerable_is_not_abstain",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "unanswerable",
+            "reason": "Evidence missing"
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "unanswerable",
+            "reason": "Not recorded"
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "unanswerable",
+      "note": "Preserve valid unanswerable; grouping does not prove unanswerability"
+    },
+    {
+      "name": "single_survivor",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": false,
+          "record": null
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": false,
+          "record": null
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 7
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Denominator remains three, not one surviving path"
+    },
+    {
+      "name": "abstentions_are_not_votes",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 7
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Two abstentions cannot promote the remaining answer"
+    },
+    {
+      "name": "date_grain",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "date",
+            "answer": "2026-01"
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "date",
+            "answer": "2026-01-01"
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "string",
+            "answer": "2026-01"
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Preserve date granularity and output type"
+    },
+    {
+      "name": "agreement_not_truth",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 3
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 3
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "number",
+            "answer": 3
+          }
+        }
+      ],
+      "expected_selected_index": 0,
+      "expected_type": "number",
+      "note": "Unanimity is only selection, not semantic correctness; no truth supplied"
+    },
+    {
+      "name": "table_renamed_columns_same_positions",
+      "candidates": [
+        {
+          "candidate_index": 0,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "A",
+                "B"
+              ],
+              "rows": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 1,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "table",
+            "answer": {
+              "columns": [
+                "X",
+                "Y"
+              ],
+              "rows": [
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "candidate_index": 2,
+          "execution_ok": true,
+          "record": {
+            "id": "q_fixture",
+            "type": "abstain"
+          }
+        }
+      ],
+      "expected_selected_index": null,
+      "expected_type": "abstain",
+      "note": "Pairwise scorer accepts positional values; strict normalized-name key deliberately splits votes."
+    }
+  ]
+}

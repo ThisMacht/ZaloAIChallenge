@@ -1,0 +1,16 @@
+-c container-constraints.txt
+vllm
+torch
+transformers
+tokenizers
+Jinja2
+numpy
+duckdb
+pandas
+pyarrow
+openpyxl
+python-calamine
+triton
+flashinfer-python
+huggingface-hub
+ninja
